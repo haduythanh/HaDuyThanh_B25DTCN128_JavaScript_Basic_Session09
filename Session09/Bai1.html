@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let choice;
+      let a, b;
+
+      do {
+        choice = +prompt(`
+1.Cộng hai số.
+2.Trừ hai số.
+3.Nhân hai số.
+4.Chia hai số.
+5.Thoát.`);
+
+        switch (choice) {
+          case 1:
+            a = +prompt("Nhập số thứ nhất:");
+            b = +prompt("Nhập số thứ hai:");
+            alert(`${a} + ${b} = ${a + b}`);
+            break;
+            break;
+
+          case 2:
+            a = +prompt("Nhập số thứ nhất:");
+            b = +prompt("Nhập số thứ hai:");
+            alert(`${a} - ${b} = ${a - b}`);
+            break;
+
+          case 3:
+            a = +prompt("Nhập số thứ nhất:");
+            b = +prompt("Nhập số thứ hai:");
+            alert(`${a} * ${b} = ${a * b}`);
+            break;
+
+          case 4:
+            a = +prompt("Nhập số thứ nhất:");
+            b = +prompt("Nhập số thứ hai:");
+            if (b === 0) {
+              alert("Không thể chia cho 0!");
+            } else {
+              alert(`${a} / ${b} = ${a / b}`);
+            }
+            break;
+
+          case 5:
+            alert("Thoat chuong trinh!");
+            break;
+
+          default:
+            alert("Nhap lai yeu cau!");
+            break;
+        }
+      } while (choice !== 5);
+    </script>
+  </body>
+</html>

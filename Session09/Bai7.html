@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function findMissingNumber(arr) {
+        for (let i = 0; i < arr.length - 1; i++) {
+          if (arr[i + 1] !== arr[i] + 1) {
+            return arr[i] + 1;
+          }
+        }
+        return "Không tìm thấy số bị thiếu";
+      }
+      let input = prompt(
+        "Nhập các số nguyên cách nhau bằng dấu phẩy (ví dụ: 1,2,3,5)",
+      );
+      let arr = input.split(",").map(Number);
+
+      let result = findMissingNumber(arr);
+
+      alert("Số bị thiếu là: " + result);
+    </script>
+  </body>
+</html>

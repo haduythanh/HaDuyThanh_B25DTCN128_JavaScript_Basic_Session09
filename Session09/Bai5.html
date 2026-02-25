@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let inputArr = prompt("Nhập các số, cách nhau bằng dấu phẩy:");
+      let arr = inputArr.split(",").map(Number);
+      let n = Number(prompt("Nhập kích thước mảng con (n):"));
+      let result = splitArray(arr, n);
+
+      function splitArray(arr, n) {
+        if (n <= 0 || isNaN(n)) {
+          return "dữ liệu không hợp lệ";
+        }
+        let result = [];
+        for (let i = 0; i < arr.length; i += n) {
+          result.push(arr.slice(i, i + n));
+        }
+        return result;
+      }
+      console.log(result);
+    </script>
+  </body>
+</html>

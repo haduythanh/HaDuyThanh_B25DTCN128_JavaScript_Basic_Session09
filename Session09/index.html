@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let orders = [
+        "đơn hàng A",
+        "đơn hàng B",
+        "đơn hàng C",
+        "đơn hàng D",
+        "đơn hàng E",
+      ];
+      let revenues = [1500, 2800, 1200, -500, 3200];
+      let orderReports = [];
+
+      for (let i = 0; i < orders.length; i++) {
+        let newOrder = `${orders[i]} mang về ${revenues[i]} USD`;
+        orderReports.push(newOrder);
+      }
+      console.log(orderReports);
+
+      let totalRevenue = 0;
+      for (let i = 0; i < revenues.length; i++) {
+        if (revenues[i] > 0) {
+          totalRevenue += revenues[i];
+        }
+      }
+      console.log(`Tổng doanh thu hợp lệ: ${totalRevenue} USD`);
+    </script>
+  </body>
+</html>

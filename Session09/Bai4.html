@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let numbers = [];
+      let choice;
+
+      do {
+        choice = +prompt(`
+===== MENU XỬ LÝ SỐ NGUYÊN =====
+1. Nhập danh sách số nguyên
+2. Tính trung bình các số
+3. Tìm số chẵn lớn nhất
+4. Tìm số lẻ nhỏ nhất
+5. Thoát
+`);
+
+        switch (choice) {
+          case 1:
+            let n = Number(prompt("Nhập số lượng số nguyên:"));
+            numbers = [];
+
+            for (let i = 0; i < n; i++) {
+              let num = Number(prompt(`Nhập số thứ ${i + 1}:`));
+              numbers.push(num);
+            }
+
+            alert("Đã nhập xong danh sách!");
+            break;
+
+          case 2:
+            if (numbers.length === 0) {
+              alert("Danh sách đang trống!");
+              break;
+            }
+
+            let sum = 0;
+            for (let i = 0; i < numbers.length; i++) {
+              sum += numbers[i];
+            }
+
+            let avg = sum / numbers.length;
+            alert("Trung bình các số là: " + avg);
+            break;
+
+          case 3:
+            if (numbers.length === 0) {
+              alert("Danh sách đang trống!");
+              break;
+            }
+
+            let maxEven = null;
+
+            for (let i = 0; i < numbers.length; i++) {
+              if (numbers[i] % 2 === 0) {
+                if (maxEven === null || numbers[i] > maxEven) {
+                  maxEven = numbers[i];
+                }
+              }
+            }
+
+            if (maxEven !== null) {
+              alert("Số chẵn lớn nhất là: " + maxEven);
+            } else {
+              alert("Không có số chẵn trong danh sách!");
+            }
+            break;
+
+          case 4:
+            if (numbers.length === 0) {
+              alert("Danh sách đang trống!");
+              break;
+            }
+
+            let minOdd = null;
+
+            for (let i = 0; i < numbers.length; i++) {
+              if (numbers[i] % 2 !== 0) {
+                if (minOdd === null || numbers[i] < minOdd) {
+                  minOdd = numbers[i];
+                }
+              }
+            }
+
+            if (minOdd !== null) {
+              alert("Số lẻ nhỏ nhất là: " + minOdd);
+            } else {
+              alert("Không có số lẻ trong danh sách!");
+            }
+            break;
+
+          case 5:
+            alert("Thoát chương trình!");
+            break;
+
+          default:
+            alert("Lựa chọn không hợp lệ!");
+        }
+      } while (choice !== 5);
+    </script>
+  </body>
+</html>

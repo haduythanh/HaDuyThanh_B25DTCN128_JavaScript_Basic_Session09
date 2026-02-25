@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let choice;
+
+      do {
+        let choice = +prompt(`
+MENU TÍNH TOÁN
+1. Diện tích hình tròn
+2. Chu vi hình tròn
+3. Diện tích hình chữ nhật
+4. Chu vi hình chữ nhật
+5. Thoát
+`);
+
+        switch (choice) {
+          case 1:
+            let r = Number(prompt("Nhập bán kính:"));
+            let dienTichTron = Math.PI * r * r;
+            alert("Diện tích hình tròn là: " + dienTichTron);
+            break;
+
+          case 3:
+            let r2 = Number(prompt("Nhập bán kính:"));
+            let chuViTron = 2 * Math.PI * r2;
+            alert("Chu vi hình tròn là: " + chuViTron);
+            break;
+
+          case 3:
+            let dai = Number(prompt("Nhập chiều dài:"));
+            let rong = Number(prompt("Nhập chiều rộng:"));
+            let dienTichHCN = dai * rong;
+            alert("Diện tích hình chữ nhật là: " + dienTichHCN);
+            break;
+
+          case 4:
+            let dai2 = Number(prompt("Nhập chiều dài:"));
+            let rong2 = Number(prompt("Nhập chiều rộng:"));
+            let chuViHCN = 2 * (dai2 + rong2);
+            alert("Chu vi hình chữ nhật là: " + chuViHCN);
+            break;
+
+          case 5:
+            alert("Thoát chương trình!");
+            break;
+
+          default:
+            alert("Chọn sai rồi!");
+        }
+      } while (choice !== "5");
+    </script>
+  </body>
+</html>

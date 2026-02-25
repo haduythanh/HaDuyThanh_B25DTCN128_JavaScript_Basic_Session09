@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function isArithmeticSequence(arr) {
+        if (!Array.isArray(arr)) {
+          return "dữ liệu không hợp lệ";
+        }
+
+        if (arr.length < 2) {
+          return false;
+        }
+
+        if (!arr.every((item) => typeof item === "number")) {
+          return "dữ liệu không hợp lệ";
+        }
+
+        let difference = arr[1] - arr[0];
+
+        let isValid = arr.slice(1).every((item, index) => {
+          return item - arr[index] === difference;
+        });
+
+        return isValid;
+      }
+
+      console.log(isArithmeticSequence([2, 4, 6, 8]));
+
+      console.log(isArithmeticSequence([3, 6, 9, 12, 14]));
+
+      console.log(isArithmeticSequence("abc"));
+    </script>
+  </body>
+</html>

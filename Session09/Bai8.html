@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function maxNumberFromDigits(num) {
+        return Number(
+          Math.abs(num)
+            .toString()
+            .split("")
+            .sort((a, b) => b - a)
+            .join(""),
+        );
+      }
+
+      let input = prompt("Nhập một số nguyên:");
+
+      if (input.trim() === "" || isNaN(input)) {
+        alert("dữ liệu không hợp lệ");
+      } else {
+        let number = Number(input);
+
+        if (!Number.isInteger(number)) {
+          alert("dữ liệu không hợp lệ");
+        } else {
+          let result = maxNumberFromDigits(number);
+          alert("Kết quả: " + result);
+        }
+      }
+    </script>
+  </body>
+</html>

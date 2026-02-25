@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function sortEvenKeepOdd(arr) {
+        if (!Array.isArray(arr)) {
+          return "dữ liệu không hợp lệ";
+        }
+
+        for (let i = 0; i < arr.length; i++) {
+          if (isNaN(arr[i])) {
+            return "dữ liệu không hợp lệ";
+          }
+        }
+
+        let evenNumbers = arr.filter((num) => num % 2 === 0);
+        evenNumbers.sort((a, b) => a - b);
+
+        let evenIndex = 0;
+
+        let result = arr.map((num) => {
+          if (num % 2 === 0) {
+            return evenNumbers[evenIndex++];
+          }
+          return num;
+        });
+
+        return result;
+      }
+
+      let input = prompt("Nhập các số cách nhau bằng dấu phẩy (vd: 5,8,6,3):");
+
+      if (input === null || input.trim() === "") {
+        alert("dữ liệu không hợp lệ");
+      } else {
+        let arr = input.split(",").map((item) => item.trim());
+        if (arr.some((item) => isNaN(item))) {
+          alert("dữ liệu không hợp lệ");
+        } else {
+          arr = arr.map(Number);
+          let result = sortEvenKeepOdd(arr);
+          alert("Kết quả: " + result);
+        }
+      }
+    </script>
+  </body>
+</html>
